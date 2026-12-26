@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ChocoChat Pro – Gemini Roleplay Engine</title>
+<meta name="description" content="Ứng dụng chat nhập vai với nhân vật AI, giao diện giống Rubii AI. Có hộp trạng thái RPG, thư tay và lựa chọn dựng bằng Styles và Regex tự sửa được, kèm đọc giọng nói và khung ảnh, video.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link id="choco-styles-head" rel="stylesheet" href="css/styles-head.css">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ChocoChat">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/pwa.css">
+</head>
+<body>
+<div id="home"><div class="tabs"><button id="tabF">Đang theo dõi</button><button id="tabD" aria-pressed="true">Khám phá</button><button id="search" aria-label="Tìm kiếm">🔍</button></div>
+<input id="find" placeholder="Tìm tên hoặc thẻ" aria-label="Tìm nhân vật" hidden><div class="grid" id="grid"></div>
+<button id="homeVrmFab" type="button" onclick="if(typeof window.openVrm3dRoom==='function')window.openVrm3dRoom()" aria-label="Mở Trợ lý 3D đa năng"><span>🧊</span><span>3D</span></button><button id="homeAiFab" type="button" onclick="if(typeof window.openAiAssistant==='function')window.openAiAssistant('free')" aria-label="Mở Trợ lý AI đa năng"><span class="hfab-sp">✦</span><span>Trợ lý AI</span></button><nav><button id="persona">Persona</button><button id="newChar" class="send">＋ Tạo</button><button id="importPrompt" class="send">⚡ Nhập prompt</button><button id="homeApi">API</button></nav></div>
+<div id="app" hidden>
+<header id="chars"></header>
+<main id="log" aria-live="polite"></main>
+<div id="sugg" hidden></div><div id="acts"><button id="redoBtn" aria-label="Viết lại">⟳</button><button id="contBtn" aria-label="Tiếp">▷▷ Tiếp</button><button id="imgBtn" aria-label="Tạo ảnh minh họa cảnh" hidden>🎨 Tạo ảnh</button><button id="reqBtn" type="button" aria-label="Yêu cầu hệ thống và tùy chỉnh cảnh" hidden>🎬 Yêu cầu</button><button id="phoneQuickBtn" type="button" aria-label="Mở điện thoại nhân vật" hidden>📱</button><button id="rpCmdBtn" type="button" aria-label="Lệnh RP nhanh" onclick="if(typeof window.openRpCmdPalette==='function')window.openRpCmdPalette()">⚡ Lệnh</button></div><footer><button id="more" aria-label="Menu">＋</button><textarea id="in" rows="1" placeholder="Nhập tin nhắn…" aria-label="Tin nhắn"></textarea><button id="tip" aria-label="Gợi ý câu trả lời">💡</button><button id="mic" aria-label="Nói">🎤</button><button class="send" id="send" aria-label="Gửi">➤</button></footer>
+</div>
+<dialog id="studio" class="studio-dialog">
+  <div class="studio-head"><div><small>CHAT CUSTOMIZER</small><h2>Styles &amp; Regex</h2><p>Tùy biến cách tin nhắn AI được nhận diện và hiển thị.</p></div><button id="close" class="studio-x" aria-label="Đóng">✕</button></div>
+  <div class="studio-tabs" role="tablist">
+    <button type="button" class="studio-tab active" data-stab="rules">Regex Rules</button>
+    <button type="button" class="studio-tab" data-stab="css">Custom CSS</button>
+    <button type="button" class="studio-tab" data-stab="test">Thử nghiệm</button>
+    <button type="button" class="studio-tab" data-stab="frames">Khung viền</button>
+  </div>
+  <section class="studio-pane" data-pane="rules">
+    <div class="studio-section-title"><b>Danh sách quy tắc</b><span>Thứ tự từ trên xuống</span></div>
+    <p class="studio-help">Mỗi quy tắc có <code>find</code> là biểu thức chính quy và <code>html</code> là mẫu hiển thị. Dùng <code>$1</code> để lấy nhóm bắt, <code>$bars1</code> để tạo thanh trạng thái và <code>$buttons1</code> để tạo nút lựa chọn.</p>
+    <div class="studio-presets">
+      <button type="button" data-preset="status">＋ Status</button><button type="button" data-preset="choices">＋ Choices</button><button type="button" data-preset="letter">＋ Letter</button><button type="button" data-preset="scene">＋ Scene</button>
+    </div>
+    <div class="studio-ai" style="margin:8px 0"><input id="aiRegexIdea" aria-label="Mô tả kiểu hiển thị" placeholder="Mô tả kiểu hiển thị, ví dụ: thẻ trạng thái kiểu game sci-fi, viền neon xanh" style="width:100%;box-sizing:border-box;padding:10px;border-radius:12px;background:#0b0c12;color:#fff;border:1px solid #ffffff24"><div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><button type="button" id="aiRegexGo">✨ AI tạo quy tắc</button><span id="aiRegexSt" class="studio-note" style="margin:0"></span></div></div>
+    <textarea id="rules" class="studio-code" spellcheck="false" aria-label="Quy tắc Regex dạng JSON"></textarea>
+    <div class="studio-note">Hỗ trợ JavaScript RegExp. Cú pháp sai sẽ được báo trước khi lưu. Quy tắc tùy chỉnh được áp dụng sau bộ nhận diện Scene có sẵn.</div>
+  </section>
+  <section class="studio-pane" data-pane="css" hidden>
+    <div class="studio-section-title"><b>CSS tùy chỉnh</b><span>Áp dụng ngay sau khi lưu</span></div>
+    <p class="studio-help">Có thể định dạng các thành phần như <code>.status</code>, <code>.letter</code>, <code>.choices</code>, <code>.scene</code>, <code>.dialogue-line</code>, <code>.speaker-name</code> và <code>.narration-line</code>.</p>
+    <textarea id="css" class="studio-code studio-css" spellcheck="false" aria-label="CSS tùy chỉnh" placeholder="/* Ví dụ */&#10;.status { border-radius: 16px; padding: 14px; }"></textarea>
+    <div class="studio-presets"><button type="button" id="cssExample">Chèn CSS mẫu</button><button type="button" id="cssClear">Xóa CSS</button></div>
+  </section>
+  <section class="studio-pane" data-pane="test" hidden>
+    <div class="studio-section-title"><b>Regex Playground</b><span>Kiểm tra trước khi áp dụng</span></div>
+    <label class="studio-label" for="testInput">Văn bản đầu vào</label>
+    <textarea id="testInput" class="studio-test-input" spellcheck="false"><status>HP: 80/100
+Thiện cảm: 35/100
+Địa điểm: Thư viện</status></textarea>
+    <button type="button" id="runTest" class="studio-test-run">▶ Chạy thử quy tắc</button>
+    <div id="testResult" class="studio-test-result" aria-live="polite">Kết quả kiểm tra sẽ xuất hiện tại đây.</div>
+  </section>
+  <section class="studio-pane" data-pane="frames" hidden>
+    <div class="studio-section-title"><b>Thư viện khung viền</b><span>8 phong cách · lưu riêng</span></div>
+    <p class="studio-help">Chọn mẫu để xem trước, tinh chỉnh màu và hiệu ứng. Cấu hình khung viền được lưu riêng, không ghi đè Custom CSS hoặc Regex Rules.</p>
+    <div id="frameLibrary" class="frame-library">
+      <button type="button" data-frame="royal">Royal Gold</button><button type="button" data-frame="dream">Dream Fantasy</button>
+      <button type="button" data-frame="sakura">Pink Sakura</button><button type="button" data-frame="ice">Ice Crystal</button>
+      <button type="button" data-frame="emerald">Emerald</button><button type="button" data-frame="vintage">Vintage</button>
+      <button type="button" data-frame="midnight">Midnight</button><button type="button" data-frame="minimal">Minimal</button>
+    </div>
+    <div id="framePreview" class="frame-preview" aria-live="polite"><small>XEM TRƯỚC KHUNG CHAT</small><b>Celestia Anis</b><p>“Đừng làm tôi thất vọng ngay buổi đầu, tên kia.”</p><span>Khung hội thoại mẫu · Styles &amp; Regex</span></div>
+    <div class="frame-controls">
+      <label>Màu viền <input id="frameColor" type="color" value="#d8b66a"></label>
+      <label>Độ dày viền <input id="frameWidth" type="range" min="0" max="6" step="1" value="2"><output id="frameWidthOut">2 px</output></label>
+      <label>Bán kính góc <input id="frameRadius" type="range" min="0" max="32" step="1" value="16"><output id="frameRadiusOut">16 px</output></label>
+      <label>Bóng đổ <input id="frameShadow" type="range" min="0" max="40" step="1" value="18"><output id="frameShadowOut">18</output></label>
+      <label class="frame-check"><input id="frameGlow" type="checkbox" checked> Ánh sáng viền</label>
+    </div>
+    <div class="frame-actions"><button type="button" id="frameApply">Áp dụng khung</button><button type="button" id="frameRemove">Bỏ áp dụng</button><button type="button" id="frameSave">Lưu mẫu riêng</button></div>
+    <p class="studio-note" id="frameStatus">Chọn một phong cách để bắt đầu.</p>
+  </section>
+  <p id="err" class="studio-error" role="alert"></p>
+  <div class="studio-footer"><button type="button" id="resetRules">Khôi phục mẫu</button><span></span><button type="button" id="save" class="send">Lưu thay đổi</button></div>
+</dialog>
+<dialog id="dlg"></dialog>
+<style id="user"></style>
+<link id="choco-styles-body" rel="stylesheet" href="css/styles-body.css">
+<script id="choco-core" src="js/01-choco-core.js"></script>
+<script id="choco-nav-polish" src="js/02-choco-nav-polish.js"></script>
+<script id="choco-chat-customizer" src="js/03-choco-chat-customizer.js"></script>
+<script id="choco-drawer" src="js/04-choco-drawer.js"></script>
+<script id="choco-menu-backup" src="js/05-choco-menu-backup.js"></script>
+<script id="choco-extras-restore" src="js/06-choco-extras-restore.js"></script>
+<script id="choco-iframe-flag" src="js/07-choco-iframe-flag.js"></script>
+<script id="choco-extra-features" src="js/08-choco-extra-features.js"></script>
+<script id="choco-themes-fx-js" src="js/09-choco-themes-fx-js.js"></script>
+<script id="choco-requests-js" src="js/10-choco-requests-js.js"></script>
+<script id="choco-idb-js" src="js/11-choco-idb-js.js"></script>
+<script id="choco-data-idb-js" src="js/12-choco-data-idb-js.js"></script>
+<script id="choco-phone-vn-js" src="js/13-choco-phone-vn-js.js"></script>
+<script id="choco-text-anim-js" src="js/14-choco-text-anim-js.js"></script>
+<script id="choco-quick-sheet-js" src="js/15-choco-quick-sheet-js.js"></script>
+<script id="choco-jump-down-js" src="js/16-choco-jump-down-js.js"></script>
+<script id="choco-aff-branch-js" src="js/17-choco-aff-branch-js.js"></script>
+<script id="choco-journal-js" src="js/18-choco-journal-js.js"></script>
+<script id="choco-relweb-js" src="js/19-choco-relweb-js.js"></script>
+<script id="choco-status-board-js" src="js/20-choco-status-board-js.js"></script>
+<script id="choco-codex-js" src="js/21-choco-codex-js.js"></script>
+<script id="choco-ai-assistant-js" src="js/22-choco-ai-assistant-js.js"></script>
+<script id="choco-rp-cmds-js" src="js/23-choco-rp-cmds-js.js"></script>
+<script id="choco-char-card-js" src="js/24-choco-char-card-js.js"></script>
+<script id="choco-v2-extras-js" src="js/25-choco-v2-extras-js.js"></script>
+<script id="choco-v3-intel-js" src="js/26-choco-v3-intel-js.js"></script>
+<script id="choco-whisper-js" src="js/27-choco-whisper-js.js"></script>
+
+<script id="choco-vrm3d-js" src="js/28-choco-vrm3d-js.js"></script>
+
+<script src="js/pwa-register.js"></script>
+</body>
+</html>

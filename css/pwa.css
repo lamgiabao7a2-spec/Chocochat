@@ -1,0 +1,77 @@
+/* ChocoChat PWA UI helpers (install banner, update toast, offline badge) */
+.choco-pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+  transform: translateX(-50%) translateY(16px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 420px);
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(20, 17, 32, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 184, 128, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: #f6efe9;
+  font: 500 13px/1.4 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.choco-pwa-toast.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.choco-pwa-btn {
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font: 600 12.5px/1 'Be Vietnam Pro', system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.choco-pwa-btn:active {
+  transform: scale(0.96);
+}
+
+.choco-pwa-btn-primary {
+  background: linear-gradient(135deg, #f2b880, #a9541c);
+  color: #160c05;
+}
+
+.choco-pwa-btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6d0e6;
+}
+
+.choco-pwa-offline {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99998;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(169, 84, 28, 0.92);
+  color: #fff;
+  font: 600 11.5px/1.4 'Be Vietnam Pro', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+@media (display-mode: standalone) {
+  .choco-pwa-install-toast {
+    display: none !important;
+  }
+}
