@@ -208,7 +208,7 @@
    const hero=el('div',{className:'sb-hero'},
     el('span',{className:'sb-pill',textContent:'📍 '+(sb.location||'Chưa rõ địa điểm')}),
     el('span',{className:'sb-pill',textContent:'🕐 '+(sb.time||'Chưa rõ giờ')}),
-    sb.weather?el('span',{className:'sb-pill',textContent:'☁ '+sb.weather}):null
+    ...(sb.weather?[el('span',{className:'sb-pill',textContent:'☁ '+sb.weather})]:[])
    );
    const enFill=el('div',{className:'sb-bar-fill'});
    enFill.style.width=sb.energy+'%';
@@ -230,7 +230,7 @@
    const taskCard=el('div',{className:'sb-card'},
     el('span',{className:'sb-label',textContent:'Nhiệm vụ & Lịch sắp tới'}),
     el('div',{className:'sb-val',textContent:sb.task||'Chưa có nhiệm vụ cụ thể.'}),
-    sb.upcoming?el('div',{style:'font-size:12px;color:#93c5fd',textContent:'▸ Sắp tới: '+sb.upcoming}):null);
+    ...(sb.upcoming?[el('div',{style:'font-size:12px;color:#93c5fd',textContent:'▸ Sắp tới: '+sb.upcoming})]:[]));
 
    const itemsBox=el('div',{className:'sb-items'});
    if(sb.items.length){
@@ -259,8 +259,8 @@
       el('div',{className:'sb-npc-body'},
        el('div',{className:'sb-npc-top'},
         el('span',{className:'sb-npc-name',textContent:p.name}),
-        p.mood?el('span',{className:'sb-npc-mood',textContent:p.mood}):null),
-       p.note?el('div',{className:'sb-npc-note',textContent:p.note}):null)));
+        ...(p.mood?[el('span',{className:'sb-npc-mood',textContent:p.mood})]:[])),
+       ...(p.note?[el('div',{className:'sb-npc-note',textContent:p.note})]:[]))));
     });
    }else{
     npcList.append(el('span',{style:'font-size:12px;color:#64748b',textContent:'Bấm "AI cập nhật trạng thái" để nhận diện nhân vật đang có mặt.'}));

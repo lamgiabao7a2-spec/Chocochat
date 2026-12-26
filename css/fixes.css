@@ -1,0 +1,84 @@
+/* Polish fixes for dark modals, scrollbars, Prompt Inspector chips, and mobile card icons */
+dialog,
+dialog.full,
+.pi-card,
+.v3d-settings,
+.sb-body,
+.gc-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(194, 162, 255, 0.35) rgba(255, 255, 255, 0.04);
+}
+
+dialog::-webkit-scrollbar,
+dialog.full::-webkit-scrollbar,
+.pi-card::-webkit-scrollbar,
+.v3d-settings::-webkit-scrollbar,
+.sb-body::-webkit-scrollbar,
+.gc-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+dialog::-webkit-scrollbar-track,
+dialog.full::-webkit-scrollbar-track,
+.pi-card::-webkit-scrollbar-track,
+.v3d-settings::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+dialog::-webkit-scrollbar-thumb,
+dialog.full::-webkit-scrollbar-thumb,
+.pi-card::-webkit-scrollbar-thumb,
+.v3d-settings::-webkit-scrollbar-thumb {
+  background: rgba(194, 162, 255, 0.35);
+  border-radius: 999px;
+}
+
+dialog::-webkit-scrollbar-thumb:hover,
+dialog.full::-webkit-scrollbar-thumb:hover,
+.pi-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 162, 255, 0.55);
+}
+
+/* Fix Prompt Inspector pill checkboxes wrapping awkwardly */
+.pi-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pi-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  line-height: 1.2 !important;
+  padding: 6px 10px !important;
+  width: auto !important;
+  flex: 0 0 auto;
+}
+
+.pi-chip input[type="checkbox"] {
+  margin: 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 auto;
+}
+
+/* Keep mobile character card action buttons on a single clean row */
+.card .row,
+.card footer,
+.card button {
+  white-space: nowrap;
+}
+
+.card button {
+  flex-shrink: 0;
+}
+
+/* Ensure create/edit modal cover label isn't flush against border */
+dialog.full .cover {
+  padding: 12px;
+  box-sizing: border-box;
+}

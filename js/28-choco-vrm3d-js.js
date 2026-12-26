@@ -1613,6 +1613,7 @@
     <button type="button" class="v3d-icon-btn" id="vrm3dClose" title="Thoát Trợ lý 3D">‹</button>
     <div class="v3d-pill"><span class="v3d-name" id="vrm3dCharName">Trợ lý AI</span><span class="v3d-emo" id="vrm3dEmoBadge">😐 Bình thường</span></div>
     <div style="display:flex;gap:6px">
+     <button type="button" class="v3d-icon-btn" id="vrm3dGameBtn" title="Chơi mini-game cùng nhân vật 3D">🎮</button>
      <button type="button" class="v3d-icon-btn" id="vrm3dHistBtn" title="Xem lịch sử trò chuyện 3D">🕘</button>
      <button type="button" class="v3d-icon-btn" id="vrm3dAnimBtn" title="Thử nhanh animation .VRMA">🎬</button>
      <button type="button" class="v3d-icon-btn" id="vrm3dZenBtn" title="Ẩn/hiện UI để ngắm & chụp ảnh">👁</button>
@@ -2581,5 +2582,18 @@
     }
    }
   }catch(e){console.warn('VRM load error:',e);}
+  const gb=document.getElementById('vrm3dGameBtn');
+  if(gb&&!gb.dataset.wired){gb.dataset.wired='1';gb.onclick=()=>{if(typeof window.openVrm3dGames==='function')window.openVrm3dGames();};}
+ };
+ window.vrm3dBridge={
+  react(emo,msg,action,holdMs){
+   try{
+    if(emo)setEmo(emo,holdMs||4800);
+    if(msg&&typeof renderSub==='function')renderSub(msg);
+    if(action&&typeof triggerAction==='function'&&currentVrm)triggerAction(action,true);
+   }catch(_){}
+  },
+  getName(){try{return getName();}catch(_){return 'Trợ lý 3D';}},
+  speak(txt){try{if(txt&&typeof speak3d==='function')speak3d(txt);}catch(_){}}
  };
 })();

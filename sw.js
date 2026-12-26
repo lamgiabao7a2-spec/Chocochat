@@ -1,14 +1,16 @@
 /* ChocoChat Pro – Service Worker (Offline-first App Shell) */
-const CACHE_NAME = 'chocochat-pwa-v1';
+const CACHE_NAME = 'chocochat-pwa-v2';
 const RUNTIME_CACHE = 'chocochat-runtime-v1';
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./css/fixes.css",
   "./css/pwa.css",
   "./css/styles-body.css",
   "./css/styles-head.css",
+  "./css/vrm-games.css",
   "./js/01-choco-core.js",
   "./js/02-choco-nav-polish.js",
   "./js/03-choco-chat-customizer.js",
@@ -37,6 +39,7 @@ const PRECACHE_URLS = [
   "./js/26-choco-v3-intel-js.js",
   "./js/27-choco-whisper-js.js",
   "./js/28-choco-vrm3d-js.js",
+  "./js/29-vrm-games.js",
   "./js/pwa-register.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
